@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Client Support Ticket",
+  "description": "Schema for processing new client support tickets.",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "The specific service affected or the client's core request."
+    },
+    "client": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "companyName": {
+          "type": "string"
+        }
+      },
+      "required": ["name", "email", "companyName"]
+    },
+    "date_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "The date and time of the client's request in YYYY-MM-DD HH:MM format."
+    },
+    "teams_needed": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["Google Ads", "SEO", "Web Dev"]
+      }
+    },
+    "summary": {
+      "type": "string",
+      "description": "A summary of the client's request in 150 words or less."
+    },
+    "earlier_topics": {
+      "type": "string",
+      "description": "A brief mention of any previous topics in the thread, or 'None'."
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["Priority 1 – Urgent Business-Critical Issues", "Priority 2 – High-Visibility, Frustration-Inducing Issues", "Priority 3 – Normal Strategic Growth & Performance Optimisation", "Priority 4 – Administrative, Non-Urgent Requests"]
+    },
+    "ticket_type": {
+      "type": "string",
+      "enum": ["Bug", "Feature Request", "Inquiry", "Access/Request"]
+    },
+    "reason": {
+      "type": "string",
+      "description": "A rationale for the priority classification in 25 words or less."
+    }
+  },
+  "required": [
+    "title",
+    "client",
+    "date_time",
+    "teams_needed",
+    "summary",
+    "earlier_topics",
+    "priority",
+    "ticket_type",
+    "reason"
+  ]
+}
+
+
